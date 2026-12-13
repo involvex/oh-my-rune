@@ -1,25 +1,26 @@
 # AGENTS.md
 
-Rune Luau plugin: side panel + settings for `@involvex/oh-my-gui` DashboardRpc.
+Rune Psychoscript (CommonJS) plugin: side panel + settings for `@involvex/oh-my-gui` DashboardRpc.
 
 ## Commands
 
-- No build step. Rune loads `*.luau` + `plugin.toml` directly.
+- No build step. Rune loads `*.js` + `plugin.toml` directly (default entry `init.js`).
 - Try: `opencode-desktop --plugin-dir D:\repos\opencode-plugins\oh-my-rune`
 - Install: `.\install.ps1` or `./install.sh` → `%APPDATA%\rune-opencode\plugins\oh-my-rune\`
 - Themes: Settings › Appearance › `oh-my-rune: …` (Console logs registration count)
-- Types (optional, from opencode-rune checkout): `luau-lsp analyze --platform=standard --definitions=@opencode=plugins/opencode.d.luau .`
+- Types (optional, from opencode-rune checkout): `tsc --noEmit -p plugins/tsconfig.json` with this folder linked or copied under `plugins/`
+- Verify: `bun …/opencode-rune-plugins/scripts/verify-plugin.ts D:\repos\opencode-plugins\oh-my-rune`
 
 ## Layout
 
 ```
 plugin.toml
-init.luau
-panel.luau
-context.luau
-themes.luau
-rpc.luau
-format.luau
+init.js
+panel.js
+context.js
+themes.js
+rpc.js
+format.js
 locales/en.json
 ```
 
@@ -27,25 +28,27 @@ locales/en.json
 
 - Plugin id is `oh-my-rune`. Server RPC id remains `oh-my-gui`.
 - Window half only (`plugin.defineWindow`). No app half yet.
-- Render callbacks must not yield; use `rpc.ensure` + `task.spawn` + `changed:Fire()`.
+- CommonJS only: `require("./mod")` / `module.exports`. No ESM.
+- Render callbacks must not yield; use `rpc.ensure` + `task.spawn` + `changed.Fire()`.
 - Keep `@involvex/oh-my-gui` enabled on the OpenCode server this Rune window uses.
 
 ## Gotchas
 
 - Rune does not load npm `./gui-experimental`. This folder is the UI.
-- From `init.luau` use `@self/mod`; from sibling modules (`panel.luau`) use `./mod`.
+- Current Rune ignores `*.luau`; the window entry must be `init.js`.
+- From `init.js` use `./mod` or `@self/mod`; from sibling modules use `./peer`.
 - RPC registrations are location-scoped: always pass `location[directory]`.
 - Changing installed plugin files re-prompts trust (SHA-256).
 - Jobs/Stats tabs are stubs until the server exposes matching RPC methods.
 
 ## Current work
 
-Shipped **0.0.1**: rich Context tab + themes + install scripts.
+Shipped **0.0.1**: rich Context tab + themes + install scripts (Psychoscript port).
 
 ## Learned preferences
 
 - Prefer Context-tab parity with Oh My GUI before pills/titlebar.
-- Themes via `ctx:AddTheme` (seeds), not Electron desktop-theme.json as-is.
+- Themes via `ctx.AddTheme` (seeds), not Electron desktop-theme.json as-is.
 
 ## Learned workspace facts
 

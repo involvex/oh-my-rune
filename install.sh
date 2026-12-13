@@ -38,12 +38,12 @@ mkdir -p "$DEST"
 
 for name in \
   plugin.toml \
-  init.luau \
-  panel.luau \
-  context.luau \
-  themes.luau \
-  rpc.luau \
-  format.luau \
+  init.js \
+  panel.js \
+  context.js \
+  themes.js \
+  rpc.js \
+  format.js \
   locales \
   README.md \
   LICENSE \

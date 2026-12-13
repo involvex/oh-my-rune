@@ -2,7 +2,7 @@
 
 Rune desktop UI for the [`@involvex/oh-my-gui`](https://github.com/involvex/opencode-oh-my-gui) OpenCode server plugin.
 
-Electron OpenCode Desktop loads Oh My GUI’s `./gui-experimental` bundle. **OpenCode (Rune)** does not. This repo is the Luau side panel and settings page that call the same `DashboardRpc` (`id: oh-my-gui`) over HTTP.
+Electron OpenCode Desktop loads Oh My GUI’s `./gui-experimental` bundle. **OpenCode (Rune)** does not. This repo is the Psychoscript (CommonJS) side panel and settings page that call the same `DashboardRpc` (`id: oh-my-gui`) over HTTP.
 
 ## Requirements
 
@@ -68,12 +68,12 @@ with body `{"input":{"sessionID":"…"}}`.
 
 ```
 plugin.toml      # id: oh-my-rune (RPC id stays oh-my-gui)
-init.luau        # window half: panel, settings, themes, command
-panel.luau       # tab strip + Agents/Hooks/Info
-context.luau     # Context tab (usage / breakdown / health)
-themes.luau      # AddTheme ports of Oh My GUI themes
-rpc.luau         # DashboardRpc HTTP helper
-format.luau
+init.js          # window half: panel, settings, themes, command
+panel.js         # tab strip + Agents/Hooks/Info
+context.js       # Context tab (usage / breakdown / health)
+themes.js        # AddTheme ports of Oh My GUI themes
+rpc.js           # DashboardRpc HTTP helper
+format.js
 locales/en.json
 ```
 
