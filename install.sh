@@ -41,6 +41,8 @@ for name in \
   init.js \
   panel.js \
   context.js \
+  jobs.js \
+  stats.js \
   themes.js \
   rpc.js \
   format.js \

@@ -36,6 +36,7 @@ module.exports = plugin.defineWindow((ctx) => {
 	const showStats = Store.Value("show-stats", true);
 	const autoOpen = Store.Value("auto-open", true);
 	const hooksLimit = Store.Value("hooks-limit", 80);
+	const statsRange = Store.Value("stats-range", "7d");
 	const activeTab = Store.SessionValue("active-tab", "context");
 
 	function prefs() {
@@ -76,6 +77,19 @@ module.exports = plugin.defineWindow((ctx) => {
 		changed.Fire();
 	}
 
+	function readStatsRange() {
+		const raw = String(statsRange.Get() || "7d");
+		if (raw === "today" || raw === "7d" || raw === "30d") {
+			return raw;
+		}
+		return "7d";
+	}
+
+	function setStatsRange(id) {
+		statsRange.Set(id);
+		changed.Fire();
+	}
+
 	function env() {
 		return {
 			I18n,
@@ -87,6 +101,8 @@ module.exports = plugin.defineWindow((ctx) => {
 			prefs: prefs(),
 			activeTab: readTab,
 			setActiveTab: setTab,
+			statsRange: readStatsRange,
+			setStatsRange,
 		};
 	}
 
@@ -102,6 +118,7 @@ module.exports = plugin.defineWindow((ctx) => {
 	showStats.Changed.Connect(bump);
 	autoOpen.Changed.Connect(bump);
 	hooksLimit.Changed.Connect(bump);
+	statsRange.Changed.Connect(bump);
 	Theme.Changed.Connect(bump);
 	I18n.Changed.Connect(bump);
 	Server.Connected.Connect(() => {
@@ -195,6 +212,10 @@ module.exports = plugin.defineWindow((ctx) => {
 		description: I18n.T("panel.description"),
 		icon: "window-analytics",
 		order: 40,
+		// Hide the panel itself from the + / new-tab launcher (built-ins like
+		// terminal do the same). The `session.panel` menu item below is the
+		// single launcher row; without this the picker lists Oh My GUI twice.
+		launcher: false,
 		wide: true,
 		width: 380,
 		fallback: true,
@@ -293,6 +314,32 @@ module.exports = plugin.defineWindow((ctx) => {
 						switchRow(view, "show-jobs", "settings.showJobs", null, showJobs),
 						switchRow(view, "show-stats", "settings.showStats", null, showStats),
 						switchRow(view, "show-info", "settings.showInfo", null, showInfo),
+					]),
+					ui.text(I18n.T("settings.section.stats"), {
+						size: 12,
+						weight: "medium",
+						color: "text-weak",
+					}),
+					ui.settingsList({ key: "omg-stats" }, [
+						ui.settingsRow(
+							{
+								id: "stats-range",
+								title: I18n.T("settings.statsRange"),
+								description: I18n.T("settings.statsRange.description"),
+							},
+							ui.row({ gap: 4 }, ["today", "7d", "30d"].map((id) => {
+								const selected = readStatsRange() === id;
+								return ui.button({
+									key: "omg-settings-range-" + id,
+									text: I18n.T("stats.range." + id),
+									variant: selected ? "primary" : "neutral",
+									size: "small",
+									onPress: view.Handler(() => {
+										setStatsRange(id);
+									}),
+								});
+							})),
+						),
 					]),
 				]);
 			});

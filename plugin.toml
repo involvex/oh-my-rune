@@ -1,7 +1,7 @@
 #:schema https://raw.githubusercontent.com/anomalyco/opencode-rune/dev/plugins/plugin.schema.json
 id = "oh-my-rune"
 name = "Oh My Rune"
-version = "0.0.1"
+version = "0.0.3"
 contract = "1.5"
 description = "Rune side panel and settings for the @involvex/oh-my-gui server plugin"
 authors = ["involvex"]
@@ -38,6 +38,10 @@ scope = "global"
 
 [[stores]]
 name = "hooks-limit"
+scope = "global"
+
+[[stores]]
+name = "stats-range"
 scope = "global"
 
 [[stores]]
@@ -85,3 +89,9 @@ id = "show-stats"
 page = "oh-my-rune"
 title = "Show Stats tab"
 keywords = "stats usage cost"
+
+[[settings_search]]
+id = "stats-range"
+page = "oh-my-rune"
+title = "Stats range"
+keywords = "stats range today 7d 30d"

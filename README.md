@@ -50,10 +50,12 @@ Rune asks for trust the first time (and again if files change). Enable it under 
 
 Themes appear under **Settings → Appearance** as `oh-my-rune: Oh My GUI` (and Dawn / Hacker / Hacker AMOLED).
 
-## What you get (0.2)
+## What you get (0.0.2)
 
-- Side panel with a rich **Context** tab (live usage bar, breakdown, provider tokens, health), plus Agents, Hooks, Info (Jobs/Stats stubs)
-- Settings page for tab visibility and auto-open on new sessions
+- Side panel with a rich **Context** tab (live usage bar, breakdown, provider tokens, health), plus Agents, Hooks, **Jobs**, **Stats**, Info
+- Jobs tab: live background tasks + history from `GET /api/experimental/job`, automations with Run now / Pause / Resume / Delete
+- Stats tab: summary, tokens, models, tools, activity from `GET /api/experimental/session/stats` with Today / 7d / 30d range
+- Settings page for tab visibility, stats range, and auto-open on new sessions
 - Themes in Appearance: Oh My GUI, Dawn, Hacker, Hacker AMOLED
 - Command / slash `omg` / `Mod+Shift+G` to toggle the panel
 - Session panel launcher entry
@@ -62,7 +64,10 @@ Data comes from:
 
 `POST /api/rpc/oh-my-gui/<method>?location[directory]=…`
 
-with body `{"input":{"sessionID":"…"}}`.
+with body `{"input":{"sessionID":"…"}}`, plus the OpenCode REST API
+(`GET /api/experimental/job`, `/api/experimental/automation…`,
+`/api/experimental/session/stats`) for Jobs and Stats — no server
+plugin changes needed.
 
 ## Layout
 
@@ -71,6 +76,8 @@ plugin.toml      # id: oh-my-rune (RPC id stays oh-my-gui)
 init.js          # window half: panel, settings, themes, command
 panel.js         # tab strip + Agents/Hooks/Info
 context.js       # Context tab (usage / breakdown / health)
+jobs.js          # Jobs tab (REST: job list + automations)
+stats.js         # Stats tab (REST: session stats)
 themes.js        # AddTheme ports of Oh My GUI themes
 rpc.js           # DashboardRpc HTTP helper
 format.js

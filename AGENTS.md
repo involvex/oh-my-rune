@@ -18,8 +18,10 @@ plugin.toml
 init.js
 panel.js
 context.js
+jobs.js          # REST: /api/experimental/job + /api/experimental/automation
+stats.js         # REST: /api/experimental/session/stats
 themes.js
-rpc.js
+rpc.js           # DashboardRpc POST helper (context/agents/hooks/health/overview)
 format.js
 locales/en.json
 ```
@@ -39,11 +41,15 @@ locales/en.json
 - From `init.js` use `./mod` or `@self/mod`; from sibling modules use `./peer`.
 - RPC registrations are location-scoped: always pass `location[directory]`.
 - Changing installed plugin files re-prompts trust (SHA-256).
-- Jobs/Stats tabs are stubs until the server exposes matching RPC methods.
+- `AddPanel` uses `launcher: false` (like built-in terminal): the `session.panel`
+  menu item is the single + / new-tab launcher row, otherwise Oh My GUI is listed twice.
+- Jobs/Stats call OpenCode REST directly (`Server.RequestAsync` GET/POST/DELETE);
+  REST returns `{ data }`, not the RPC `{ output }` envelope.
 
 ## Current work
 
-Shipped **0.0.1**: rich Context tab + themes + install scripts (Psychoscript port).
+Shipped **0.0.2**: Jobs tab (job list + automation run/pause/resume/delete) and
+Stats tab (today/7d/30d) via REST; no server plugin changes needed.
 
 ## Learned preferences
 

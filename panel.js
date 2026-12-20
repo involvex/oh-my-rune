@@ -1,9 +1,11 @@
-// Side-panel body: tab strip + context / agents / hooks / info (and stubs for jobs / stats).
+// Side-panel body: tab strip + context / agents / hooks / jobs / stats / info.
 
 const ui = require("@opencode/ui");
 const format = require("./format");
 const rpc = require("./rpc");
 const context = require("./context");
+const jobs = require("./jobs");
+const stats = require("./stats");
 
 const panel = {};
 
@@ -377,9 +379,9 @@ panel.render = function (view, env, props) {
 	} else if (active === "info") {
 		body = renderInfo(view, env, sid, directory);
 	} else if (active === "jobs") {
-		body = notice(env.I18n.T("empty.jobs"));
+		body = jobs.render(view, env, sid);
 	} else {
-		body = notice(env.I18n.T("empty.stats"));
+		body = stats.render(view, env, sid);
 	}
 
 	return ui.col({ w: "full", h: "full", fill: "bg-base", pad: 12, gap: 10 }, [
