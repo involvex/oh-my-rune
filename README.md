@@ -1,4 +1,9 @@
-# Oh My Rune
+# Oh My Rune — moved
+
+> **Superseded.** This UI now ships inside
+> [`@involvex/oh-my-gui`](https://github.com/involvex/opencode-oh-my-gui)
+> under `gui/` (same plugin id `oh-my-rune`, so settings carry over).
+> Use that package — this repo is kept for history only.
 
 Rune desktop UI for the [`@involvex/oh-my-gui`](https://github.com/involvex/opencode-oh-my-gui) OpenCode server plugin.
 
